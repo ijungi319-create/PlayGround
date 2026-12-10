@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body {
+  font-family: Inter, Pretendard, system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(68, 75, 145, .22), transparent 32%),
+    #090b18;
+  display: grid;
+  place-items: center;
+  color: #f7f8ff;
+  touch-action: none;
+  user-select: none;
+}
+.game-shell {
+  position: relative;
+  width: min(100vw, 480px);
+  height: min(100dvh, 900px);
+  background: linear-gradient(180deg, #11142a 0%, #0d1023 62%, #090b18 100%);
+  border-inline: 1px solid rgba(255,255,255,.055);
+  overflow: hidden;
+}
+.topbar {
+  height: 82px;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  padding: 10px 18px 4px;
+  position: relative;
+  z-index: 3;
+}
+.icon-btn {
+  width: 42px; height: 42px; border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.09);
+  background: rgba(255,255,255,.045);
+  display: grid; place-items: center;
+  color: white; cursor: pointer;
+}
+.pause-bars { width: 15px; height: 17px; border-inline: 5px solid #dfe4ff; }
+.title-group, .score-group { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.score-group { align-items: flex-end; }
+.title-group strong { font-size: 24px; margin-top: 6px; }
+.score-group strong { font-size: 17px; margin-top: 7px; color: #cbd2ff; }
+.eyebrow { font-size: 9px; letter-spacing: 2.2px; color: #777da5; font-weight: 800; }
+.board-wrap { position: absolute; inset: 82px 0 82px; }
+canvas { width: 100%; height: 100%; display: block; }
+.round-badge {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%) scale(.94);
+  min-width: 66px; height: 28px; display: grid; place-items: center;
+  border: 1px solid rgba(160,170,255,.15); border-radius: 999px;
+  background: rgba(16,19,43,.88); color: #8f97c6; font-size: 9px;
+  letter-spacing: 1.8px; font-weight: 900; opacity: 0; transition: .25s;
+}
+.round-badge.show { opacity: 1; transform: translateX(-50%) scale(1); }
+.bottom-panel {
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 82px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 22px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255,255,255,.055);
+  background: rgba(8,10,24,.88); backdrop-filter: blur(12px);
+}
+.ball-count { display: flex; align-items: center; gap: 8px; color: #aeb5d8; font-size: 13px; }
+.mini-ball { width: 25px; height: 25px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px rgba(164,179,255,.8); display: grid; place-items: center; }
+.mini-ball span { width: 8px; height: 8px; border-radius: 50%; background: #8797ff; }
+.swipe-hint { display: flex; align-items: center; gap: 7px; color: #777da5; font-size: 11px; font-weight: 700; }
+.hand { color: #bec5ff; font-size: 17px; }
+.overlay { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(5,7,18,.72); backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transition: .25s; }
+.overlay.show { opacity: 1; visibility: visible; }
+.modal { width: min(300px, calc(100% - 48px)); text-align: center; border: 1px solid rgba(255,255,255,.09); border-radius: 28px; background: linear-gradient(180deg, #191d3a, #11142a); padding: 28px 24px 20px; box-shadow: 0 24px 60px rgba(0,0,0,.38); }
+.modal-mark { width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 18px; display: grid; place-items: center; background: #6f7df7; font-size: 24px; font-weight: 900; box-shadow: 0 10px 28px rgba(111,125,247,.28); }
+.modal h1 { margin: 0; font-size: 22px; }
+.modal p { margin: 8px 0 22px; color: #969dbd; font-size: 13px; }
+.primary-btn { width: 100%; height: 50px; border: 0; border-radius: 16px; background: #7d89ff; color: white; font-size: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 25px rgba(111,125,247,.24); }
+.text-btn { margin-top: 12px; border: 0; background: none; color: #777da5; font-size: 12px; cursor: pointer; }
+@media (min-width: 600px) and (min-height: 700px) { .game-shell { border-radius: 26px; box-shadow: 0 24px 80px rgba(0,0,0,.45); height: min(900px, 94dvh); } }

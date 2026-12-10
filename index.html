@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Brick Swipe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="pauseBtn" aria-label="일시정지">
+        <span class="pause-bars"></span>
+      </button>
+      <div class="title-group">
+        <span class="eyebrow">STAGE</span>
+        <strong id="stageText">1</strong>
+      </div>
+      <div class="score-group">
+        <span class="eyebrow">SCORE</span>
+        <strong id="scoreText">0</strong>
+      </div>
+    </header>
+
+    <section class="board-wrap">
+      <canvas id="game" aria-label="벽돌 깨기 게임"></canvas>
+      <div class="round-badge" id="roundBadge">READY</div>
+    </section>
+
+    <footer class="bottom-panel">
+      <div class="ball-count">
+        <div class="mini-ball"><span></span></div>
+        <strong id="ballCount">× 1</strong>
+      </div>
+      <div class="swipe-hint" id="swipeHint">
+        <span class="hand">↗</span>
+        <span>밀어서 발사</span>
+      </div>
+    </footer>
+
+    <div class="overlay" id="overlay">
+      <div class="modal">
+        <div class="modal-mark" id="modalMark">Ⅱ</div>
+        <h1 id="modalTitle">일시정지</h1>
+        <p id="modalText">잠시 쉬는 중이에요</p>
+        <button class="primary-btn" id="modalPrimary">계속하기</button>
+        <button class="text-btn" id="modalSecondary">처음부터</button>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
