@@ -44,16 +44,28 @@
   function addTopRow(row = 0) {
     const l = brickLayout();
     const y = 18 + row*(l.bh+l.gap);
+    const occupied = new Set();
     for (let c=0;c<l.cols;c++) {
       if (Math.random() < (stage < 3 ? .58 : .68)) {
+        occupied.add(c);
         const hp = Math.max(1, Math.floor(stage/2) + Math.ceil(Math.random()*Math.min(stage,5)));
         bricks.push({c,r:row,x:c*(l.bw+l.gap)+l.side,y,w:l.bw,h:l.bh,hp,maxHp:hp,hit:0});
       }
     }
-    // Add a collectible ball occasionally
-    if (stage > 1 && Math.random() < .28) {
-      const c = Math.floor(Math.random()*l.cols);
-      items.push({type:'ball', c, r:row, x:c*(l.bw+l.gap)+l.side+l.bw/2, y:y+l.bh/2, r0:10, got:false});
+
+    // Put the extra-ball pickup in an open slot between/around nearby bricks.
+    if (Math.random() < .42) {
+      const openSlots = [];
+      for (let c=0;c<l.cols;c++) if (!occupied.has(c)) openSlots.push(c);
+      if (openSlots.length) {
+        const c = openSlots[Math.floor(Math.random()*openSlots.length)];
+        items.push({
+          type:'ball', c, r:row,
+          x:c*(l.bw+l.gap)+l.side+l.bw/2,
+          y:y+l.bh/2,
+          r0:11, got:false
+        });
+      }
     }
   }
 
@@ -213,9 +225,16 @@
 
     // items
     items.forEach(it=>{
-      ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#69ffc9';ctx.fillStyle='#69ffc9';
-      ctx.beginPath();ctx.arc(it.x,it.y,it.r0,0,Math.PI*2);ctx.fill();
-      ctx.shadowBlur=0;ctx.fillStyle='#0d1f24';ctx.font='900 10px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',it.x,it.y-0.5);ctx.restore();
+      ctx.save();
+      ctx.shadowBlur=22;ctx.shadowColor='#69ffc9';
+      ctx.fillStyle='rgba(105,255,201,.16)';ctx.strokeStyle='#69ffc9';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(it.x,it.y,it.r0+4,0,Math.PI*2);ctx.fill();ctx.stroke();
+      ctx.shadowBlur=12;ctx.fillStyle='#69ffc9';
+      ctx.beginPath();ctx.arc(it.x,it.y,5,0,Math.PI*2);ctx.fill();
+      ctx.shadowBlur=0;ctx.fillStyle='#eafff7';
+      ctx.beginPath();ctx.arc(it.x-2,it.y-1,1.5,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#69ffc9';ctx.font='900 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',it.x+5,it.y-7);
+      ctx.restore();
     });
 
     // bricks
