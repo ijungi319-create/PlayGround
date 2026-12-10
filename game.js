@@ -55,15 +55,21 @@
       }
     }
 
-    // 하나의 파란 공 아이템은 매턴 반드시 생성한다.
+  }
+
+  function spawnBallPickup(row = 0) {
+    const l = brickLayout();
+    const y = 18 + row*(l.bh+l.gap);
+    const occupied = new Set(
+      bricks.filter(br => Math.abs(br.y-y)<1).map(br => br.c)
+    );
     let openSlots = [];
     for (let c=0;c<l.cols;c++) if (!occupied.has(c)) openSlots.push(c);
 
-    // 비어 있는 칸이 없으면 벽돌 한 개를 빈칸으로 만든다.
+    // Always reserve one visible cell for this turn's pickup.
     if (!openSlots.length) {
       const removeC = Math.floor(Math.random()*l.cols);
-      bricks = bricks.filter(br => !(br.y === y && br.c === removeC));
-      occupied.delete(removeC);
+      bricks = bricks.filter(br => !(Math.abs(br.y-y)<1 && br.c===removeC));
       openSlots.push(removeC);
     }
 
@@ -72,7 +78,7 @@
       type:'ball', c, r:row,
       x:c*(l.bw+l.gap)+l.side+l.bw/2,
       y:y+l.bh/2,
-      r0:11, got:false
+      r0:13, got:false
     });
   }
 
@@ -80,6 +86,8 @@
     stage = 1; score = 0; ballCount = 1; bricks=[]; items=[]; balls=[]; particles=[];
     launcherX = w/2; firstReturnX = null; shooting=false; gameOver=false; aim={x:.18,y:-.98};
     addTopRow(0); addTopRow(1);
+    // Start the game with a clearly visible pickup in the first turn's row.
+    spawnBallPickup(0);
     updateUI(); closeOverlay();
   }
 
@@ -189,6 +197,8 @@
     items.forEach(it=>it.y+=l.bh+l.gap);
     stage++; score+=50; updateUI();
     addTopRow();
+    // Spawn a fresh, guaranteed extra-ball pickup on every turn.
+    spawnBallPickup();
 
     launcherX=firstReturnX===null?launcherX:firstReturnX;
     launcherX=Math.max(22,Math.min(w-22,launcherX));
