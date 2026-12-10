@@ -45,28 +45,35 @@
     const l = brickLayout();
     const y = 18 + row*(l.bh+l.gap);
     const occupied = new Set();
+    const brickChance = stage < 3 ? .38 : Math.min(.48, .38 + stage*.015);
+
     for (let c=0;c<l.cols;c++) {
-      if (Math.random() < (stage < 3 ? .58 : .68)) {
+      if (Math.random() < brickChance) {
         occupied.add(c);
         const hp = Math.max(1, Math.floor(stage/2) + Math.ceil(Math.random()*Math.min(stage,5)));
         bricks.push({c,r:row,x:c*(l.bw+l.gap)+l.side,y,w:l.bw,h:l.bh,hp,maxHp:hp,hit:0});
       }
     }
 
-    // Put the extra-ball pickup in an open slot between/around nearby bricks.
-    if (Math.random() < .42) {
-      const openSlots = [];
-      for (let c=0;c<l.cols;c++) if (!occupied.has(c)) openSlots.push(c);
-      if (openSlots.length) {
-        const c = openSlots[Math.floor(Math.random()*openSlots.length)];
-        items.push({
-          type:'ball', c, r:row,
-          x:c*(l.bw+l.gap)+l.side+l.bw/2,
-          y:y+l.bh/2,
-          r0:11, got:false
-        });
-      }
+    // 하나의 파란 공 아이템은 매턴 반드시 생성한다.
+    let openSlots = [];
+    for (let c=0;c<l.cols;c++) if (!occupied.has(c)) openSlots.push(c);
+
+    // 비어 있는 칸이 없으면 벽돌 한 개를 빈칸으로 만든다.
+    if (!openSlots.length) {
+      const removeC = Math.floor(Math.random()*l.cols);
+      bricks = bricks.filter(br => !(br.r === row && br.c === removeC));
+      occupied.delete(removeC);
+      openSlots.push(removeC);
     }
+
+    const c = openSlots[Math.floor(Math.random()*openSlots.length)];
+    items.push({
+      type:'ball', c, r:row,
+      x:c*(l.bw+l.gap)+l.side+l.bw/2,
+      y:y+l.bh/2,
+      r0:11, got:false
+    });
   }
 
   function reset() {
@@ -112,7 +119,7 @@
     if(dy>0) dy=-25;
     const len=Math.hypot(dx,dy)||1;
     aim={x:dx/len,y:dy/len};
-    if(aim.y > -0.28) aim={x:aim.x<0?-0.28:0.28,y:-0.96};
+    if(aim.y > -0.18) aim={x:aim.x<0?-0.18:0.18,y:-0.984};
   }
 
   function launch(){
@@ -214,10 +221,10 @@
 
     // aim guide
     if(dragging){
-      ctx.setLineDash([5,8]);ctx.lineWidth=2;ctx.strokeStyle='rgba(190,198,255,.75)';
+      ctx.setLineDash([4,9]);ctx.lineWidth=2;ctx.strokeStyle='rgba(190,198,255,.82)';
       ctx.beginPath();ctx.moveTo(launcherX,h-38);
-      for(let i=1;i<=9;i++){
-        const px=launcherX+aim.x*42*i,py=h-38+aim.y*42*i;
+      for(let i=1;i<=12;i++){
+        const px=launcherX+aim.x*46*i,py=h-38+aim.y*46*i;
         ctx.lineTo(px,py);
       }
       ctx.stroke();ctx.setLineDash([]);
@@ -226,14 +233,14 @@
     // items
     items.forEach(it=>{
       ctx.save();
-      ctx.shadowBlur=22;ctx.shadowColor='#69ffc9';
-      ctx.fillStyle='rgba(105,255,201,.16)';ctx.strokeStyle='#69ffc9';ctx.lineWidth=2;
+      ctx.shadowBlur=22;ctx.shadowColor='#70a7ff';
+      ctx.fillStyle='rgba(112,167,255,.18)';ctx.strokeStyle='#70a7ff';ctx.lineWidth=2;
       ctx.beginPath();ctx.arc(it.x,it.y,it.r0+4,0,Math.PI*2);ctx.fill();ctx.stroke();
-      ctx.shadowBlur=12;ctx.fillStyle='#69ffc9';
-      ctx.beginPath();ctx.arc(it.x,it.y,5,0,Math.PI*2);ctx.fill();
-      ctx.shadowBlur=0;ctx.fillStyle='#eafff7';
-      ctx.beginPath();ctx.arc(it.x-2,it.y-1,1.5,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#69ffc9';ctx.font='900 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',it.x+5,it.y-7);
+      ctx.shadowBlur=14;ctx.fillStyle='#70a7ff';
+      ctx.beginPath();ctx.arc(it.x,it.y,6,0,Math.PI*2);ctx.fill();
+      ctx.shadowBlur=0;ctx.fillStyle='#eef5ff';
+      ctx.beginPath();ctx.arc(it.x-2,it.y-1,1.8,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#9cc4ff';ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',it.x+5,it.y-7);
       ctx.restore();
     });
 
