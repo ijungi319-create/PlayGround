@@ -62,7 +62,7 @@
     // 비어 있는 칸이 없으면 벽돌 한 개를 빈칸으로 만든다.
     if (!openSlots.length) {
       const removeC = Math.floor(Math.random()*l.cols);
-      bricks = bricks.filter(br => !(br.r === row && br.c === removeC));
+      bricks = bricks.filter(br => !(br.y === y && br.c === removeC));
       occupied.delete(removeC);
       openSlots.push(removeC);
     }
